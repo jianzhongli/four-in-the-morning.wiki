@@ -33,7 +33,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 
 ## User
 
-### /ajax/login
+### /ajax/login ✔
 
 - Usage: 登录
 - Method: POST
@@ -43,7 +43,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 - Success: `{success: "1"}`
 - Fail: `{success: "0", msg: "description for the error"}`
 
-### /ajax/logout
+### /ajax/logout ✔
 
 - Usage: 登出
 - Method: POST
@@ -53,7 +53,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 
 ## Courses
 
-### /ajax/courses
+### /ajax/courses ✔
 
 - Usage: 获取当前用户的所有课程
 	- Method: GET
@@ -74,7 +74,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 ### /ajax/classes
 
 - Method: GET
-	- Usage: 获取某用户所**任教**的教学班
+	- Usage: 获取某用户所加入或所任教的教学班
 	- Param: none
 	- Success: `{success: "1", data: [<class object>, ...]}`
 	- Fail: `{success: "0", msg: "description for the error"}`
@@ -82,7 +82,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 ### /ajax/classes/<教学班号>
 
 - Method: GET
-	- Usage: 获取某用户所**任教**的某个教学班详细信息
+	- Usage: 获取某用户所加入或所任教的某个教学班详细信息
 	- Param: none
 	- Success: `{success: "1", data: <class object>}`
 	- Fail: `{success: "0", msg: "description for the error"}`
@@ -124,7 +124,6 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 	'course_name': "计算机语言及其处理", // 课程名
 	'course_begin': "Feb 26, 2016 3:14:42 PM", // 课程开始日期
 	'course_end': "Feb 26, 2016 3:14:42 PM", // 课程结束日期
-	'classes': [<class object>, ] // 教学班列表
 }
 
 <class object>
