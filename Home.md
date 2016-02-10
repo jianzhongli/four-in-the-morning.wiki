@@ -14,7 +14,7 @@
 ### 几个原则
 
 - 读/写 代码之前，先读/写 文档。
-- 不要在 JSP 页面中插入任何 Scriptlet，使用 JSTL 和 Javabean.
+- 不要在 JSP 页面中插入任何 Scriptlet，使用 JavaScript, JSTL 和 JavaBean 来获取动态内容。
 - ……
 
 这些原则可能会随着我对编程的理解和认识的变化而更新。
