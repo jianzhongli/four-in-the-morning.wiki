@@ -13,7 +13,7 @@
 - 浏览器或其他 agent 通过 GET/POST/PUT/DELETE 方法访问对应的 URL 获取/修改数据。
 - 后台返回 JSON 格式的数据，编码为 UTF-8。
 - 如果操作成功，后台将返回 `{success: "1", data: <some object>}` 格式的数据， `data` 根据不同的接口有不同的对象。
-- 如果操作失败，返回 `{success: "0", code: <error code>, errors: <errors list>}`，`<error code>` 为错误代码，是正整数。`<errors list>` 是错误代码对照表。
+- 如果操作失败，返回 `{success: "0", msg: "description for the error"}`.
 - 接口说明中的 `"..."` 表示任意的内容（内容与特定的接口相关）。
 - 接口分为以下几个部分：
 	- User: 涉及用户的相关操作。如登录，登出等。
@@ -40,16 +40,16 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 - Param:
 	- userid: 用户名（即学号）
 	- passwd: 密码
-- Success: `{success: "1", data: "..."}`
-- Fail: `{success: "0", code: <error code>, errors: <errors list>}`
+- Success: `{success: "1"}`
+- Fail: `{success: "0", msg: "description for the error"}`
 
 ### /ajax/logout
 
 - Usage: 登出
 - Method: POST
 - Param: none
-- Success: `{success: "1", data: "..."}`
-- Fail: `{success: "0", code: <error code>, errors: <errors list>}`
+- Success: `{success: "1"}`
+- Fail: `{success: "0", msg: "description for the error"}`
 
 ## Courses
 
@@ -59,7 +59,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 	- Method: GET
 	- Param: none
 	- Success: `{success: "1", data: [<course object>, ...]}`
-	- Fail: `{success: "0", code: <error code>, errors: <errors list>}`
+	- Fail: `{success: "0", msg: "description for the error"}`
 
 ### /ajax/courses/<课程号>
 
@@ -67,7 +67,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 	- Method: GET
 	- Param: none
 	- Success: `{success: "1", data: <course object>}`
-	- Fail: `{success: "0", code: <error code>, errors: <errors list>}`
+	- Fail: `{success: "0", msg: "description for the error"}`
 
 ## Classes
 
@@ -77,7 +77,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 	- Usage: 获取某用户所**任教**的教学班
 	- Param: none
 	- Success: `{success: "1", data: [<class object>, ...]}`
-	- Fail: `{success: "0", code: <error code>, errors: <errors list>}`
+	- Fail: `{success: "0", msg: "description for the error"}`
 
 ### /ajax/classes/<教学班号>
 
@@ -85,7 +85,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 	- Usage: 获取某用户所**任教**的某个教学班详细信息
 	- Param: none
 	- Success: `{success: "1", data: <class object>}`
-	- Fail: `{success: "0", code: <error code>, errors: <errors list>}`
+	- Fail: `{success: "0", msg: "description for the error"}`
 
 ## Homework
 
@@ -101,7 +101,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 		- post_date: 发布时间
 		- ddl: 作业 DDL
 	- Success: `{success: "1", data: <homework_post object>}`
-	- Fail: `{success: "0", code: <error code>, errors: <errors list>}`
+	- Fail: `{success: "0", msg: "description for the error"}`
 
 ### /ajax/homework/<作业号>/submissions
 
@@ -113,7 +113,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 		- submit_date: 提交时间
 		- attach_file：上传附件
 	- Success: `{success: "1", data: "..."}`
-	- Fail: `{success: "0", code: <error code>, errors: <errors list>}`
+	- Fail: `{success: "0", msg: "description for the error"}`
 
 ## 附录
 
@@ -122,8 +122,8 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 {
 	'course_id': 46000086, // 课程号
 	'course_name': "计算机语言及其处理", // 课程名
-	'course_begin': 1456099200, // 课程开始日期
-	'course_end': 1466553600, // 课程结束日期
+	'course_begin': "Feb 26, 2016 3:14:42 PM", // 课程开始日期
+	'course_end': "Feb 26, 2016 3:14:42 PM", // 课程结束日期
 	'classes': [<class object>, ] // 教学班列表
 }
 
@@ -146,12 +146,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 	'homework_title': "我是标题", // 作业标题
 	'homework_description': "没有描述", // 作业描述
 	'attach_file': "/download/sldkwr.zip", // 附件地址
-	'post_date': 1458633600, // 发布时间
-	'ddl': 1458693600 // 作业DDL
-}
-
-<errors list> // 错误代码对照表，待补充
-{
-
+	'post_date': "Feb 26, 2016 3:14:42 PM", // 发布时间
+	'ddl': "Feb 26, 2016 3:14:42 PM" // 作业DDL
 }
 ```
