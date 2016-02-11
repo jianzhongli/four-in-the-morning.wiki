@@ -8,8 +8,8 @@
 
 ### 如何贡献？
 
-- 如果你是普通用户，可以在 [Issues](https://github.com/four-in-the-morning/four-in-the-morning/issues) 中报告 bug 或提出功能建议。
-- 如果你是开发者，可以先 fork 一份到自己的 Github，阅读 [Wiki](https://github.com/four-in-the-morning/four-in-the-morning/wiki) 中的文档，实现未实现的 feature 或重构那些你觉得丑陋无比的代码，提交 Pull Request.
+- 如果你是普通用户，可以在 [Issues](https://github.com/kexanie/four-in-the-morning/issues) 中报告 bug 或提出功能建议。
+- 如果你是开发者，可以先 fork 一份到自己的 Github，阅读 [Wiki](https://github.com/kexanie/four-in-the-morning/wiki) 中的文档，实现未实现的 feature 或重构那些你觉得丑陋无比的代码，提交 Pull Request.
 
 ### 几个原则
 
