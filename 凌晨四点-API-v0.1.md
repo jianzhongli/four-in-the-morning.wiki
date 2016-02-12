@@ -51,6 +51,16 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 - Success: `{success: "1"}`
 - Fail: `{success: "0", msg: "description for the error"}`
 
+### /ajax/user/update ✔
+
+- Usage: 修改用户资料。（暂时只实现了修改密码）
+- Method: POST
+- Param:
+  - old-password: 旧密码
+  - password: 新密码
+- Success: `{success: "1"}`
+- Fail: `{success: "0", msg: "description for the error"}`
+
 ## Courses
 
 ### /ajax/courses ✔
@@ -61,7 +71,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 	- Success: `{success: "1", data: [<course object>, ...]}`
 	- Fail: `{success: "0", msg: "description for the error"}`
 
-### /ajax/courses/<课程号>
+### /ajax/courses/<课程号> ✔
 
 - Usage: 获取当前用户的某个课程的详细信息
 	- Method: GET
