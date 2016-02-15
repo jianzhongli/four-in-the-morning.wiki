@@ -126,6 +126,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
     - Fail: `{success: "0", msg: "description for the error"}`
 
 - Method: PUT
+    - Usage: 更新作业号为 <作业号> 的作业 Post
     - Param:
         - course_id: 课程号
         - homework_title: 作业标题
