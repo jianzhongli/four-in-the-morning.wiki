@@ -99,12 +99,33 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 
 ## Homework
 
-### /ajax/homework ✔ 
+### /ajax/homework ✔  （勉强实现了发布新作业功能，with tons of bugs）
 
-说明：因为 Azure Dreamspark 订阅的限制暂未实现上传附件功能。
+- Method: POST
+- Param:
+    - course_id: 课程号
+    - homework_title: 作业标题
+    - homework_description: 作业描述
+    - attach_file：上传附件
+    - post_date: 发布时间
+    - ddl: 作业 DDL
+- Success: `{success: "1", data: <homework_post object>}`
+- Fail: `{success: "0", msg: "description for the error"}`
 
-- Usage: 发布作业
-    - Method: POST
+说明: 
+
+- 因为 Azure Dreamspark 订阅的限制暂未实现上传附件功能。
+- post_date 与 ddl 的格式为 Long 型整数，意义是 Epoch 至今流逝的 **秒数** （与标准的 UNIX Timestamp 相同）。
+- 若 post_date 为空，则系统自动填上服务器当前时间。只有当 post_date 早于等于服务器当前时间，该作业才会被显示出来。
+
+### /ajax/homework/<作业号> 
+
+- Method: DELETE ✔
+    - Usage: 删除作业号为 <作业号> 的作业 Post
+    - Success: `{success: "1"}`
+    - Fail: `{success: "0", msg: "description for the error"}`
+
+- Method: PUT
     - Param:
         - course_id: 课程号
         - homework_title: 作业标题
@@ -115,7 +136,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
     - Success: `{success: "1", data: <homework_post object>}`
     - Fail: `{success: "0", msg: "description for the error"}`
 
-  说明: post_date 与 ddl 的格式为 Long 型整数，意义是 Epoch 至今流逝的 **毫秒数** （与标准的 UNIX Timestamp 有点区别）。若 post_date 为空，则系统自动填上服务器当前时间。只有当 post_date 早于等于服务器当前时间，该作业才会被显示出来。
+  说明: `HttpServlet` 中的 `doPut()` 方法没法通过 `getParameter()` 来获取参数，需要手动解析请求的 `InputStream`，这里还没实现好。
 
 ### /ajax/homework/<作业号>/submissions
 
@@ -138,19 +159,30 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
     'course_name': "计算机语言及其处理", // 课程名
     'course_begin': "Feb 26, 2016 3:14:42 PM", // 课程开始日期
     'course_end': "Feb 26, 2016 3:14:42 PM", // 课程结束日期
+    'teacher': <teacher object> // 如果登录用户为老师，则该对象为用户自己；如果是学生，则为其所在教学班的老师。（待实现：助教呢？）
+
 }
 
 <class object>
 {
     'class_id': 46000086153001, // 教学班号
-    'teacher': "Eun Young Kang", // 任教老师
+    'class_name': "星期一 2-3 节", // 教学班名
+    'teacher': <teacher object>, // 任教老师
     'students': [<student object>, ] // 学生列表
 }
 
 <student object> 
 {
     'id': 13354146,
-    'name': "My Name"
+    'name': "My Name",
+    'userType': 2
+}
+
+<teacher object>
+{
+    'id': 666666,
+    'name': "Teacher Name",
+    'userType': 14
 }
 
 <homework_post object>
