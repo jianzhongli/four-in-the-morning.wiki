@@ -101,9 +101,11 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 
 ### /ajax/homework ✔  （勉强实现了发布新作业功能，with tons of bugs）
 
+- Usage: 发布新作业或修改某个作业 Post
 - Method: POST
 - Param:
     - course_id: 课程号
+    - homework_id: 作业号 （optional）
     - homework_title: 作业标题
     - homework_description: 作业描述
     - attach_file：上传附件
@@ -113,7 +115,7 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
 - Fail: `{success: "0", msg: "description for the error"}`
 
 说明: 
-
+- 如果是发布新作业，homework_id 参数为空，系统自动生成。如果是更新，必须带上此参数。
 - 因为 Azure Dreamspark 订阅的限制暂未实现上传附件功能。
 - post_date 与 ddl 的格式为 Long 型整数，意义是 Epoch 至今流逝的 **秒数** （与标准的 UNIX Timestamp 相同）。
 - 若 post_date 为空，则系统自动填上服务器当前时间。只有当 post_date 早于等于服务器当前时间，该作业才会被显示出来。
@@ -124,20 +126,6 @@ GET/POST/PUT/DELETE 四个方法对应 CRUD 操作。举例：
     - Usage: 删除作业号为 <作业号> 的作业 Post
     - Success: `{success: "1"}`
     - Fail: `{success: "0", msg: "description for the error"}`
-
-- Method: PUT
-    - Usage: 更新作业号为 <作业号> 的作业 Post
-    - Param:
-        - course_id: 课程号
-        - homework_title: 作业标题
-        - homework_description: 作业描述
-        - attach_file：上传附件
-        - post_date: 发布时间
-        - ddl: 作业 DDL
-    - Success: `{success: "1", data: <homework_post object>}`
-    - Fail: `{success: "0", msg: "description for the error"}`
-
-  说明: `HttpServlet` 中的 `doPut()` 方法没法通过 `getParameter()` 来获取参数，需要手动解析请求的 `InputStream`，这里还没实现好。
 
 ### /ajax/homework/<作业号>/submissions
 
